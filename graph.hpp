@@ -1,6 +1,8 @@
 ﻿#ifndef LAB9_GRAPH_HPP
 #define LAB9_GRAPH_HPP
 
+#include <chrono>
+#include <cstdint>
 #include <iomanip>
 #include <iostream>
 #include <queue>
@@ -52,6 +54,7 @@ inline void print_matrix(const Matrix& matrix)
     for (int j = 0; j < n; ++j) {
         std::cout << std::setw(4) << j + 1;
     }
+
     std::cout << '\n';
 
     for (int i = 0; i < n; ++i) {
@@ -97,7 +100,18 @@ inline bool read_graph(Matrix& matrix, int& start)
         return false;
     }
 
-    std::mt19937 rng{std::random_device{}()};
+    auto timestamp = static_cast<std::uint64_t>(
+        std::chrono::system_clock::now().time_since_epoch().count());
+
+    std::seed_seq seed{
+        static_cast<std::uint32_t>(timestamp),
+        static_cast<std::uint32_t>(timestamp >> 32)
+    };
+
+    std::mt19937 rng{seed};
+
+    std::cout << "Random seed: " << timestamp << '\n';
+
     matrix = generate_graph(n, probability, rng);
     print_matrix(matrix);
 
@@ -108,6 +122,7 @@ inline bool read_graph(Matrix& matrix, int& start)
     }
 
     --start;
+
     return true;
 }
 
