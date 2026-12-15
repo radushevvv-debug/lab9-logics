@@ -110,8 +110,6 @@ inline bool read_graph(Matrix& matrix, int& start)
 
     std::mt19937 rng{seed};
 
-    std::cout << "Random seed: " << timestamp << '\n';
-
     matrix = generate_graph(n, probability, rng);
     print_matrix(matrix);
 
